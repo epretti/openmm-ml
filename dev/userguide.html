@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>User Guide &#8212; OpenMM ML 1.9dev_fe1a0e6 documentation</title>
+    <title>User Guide &#8212; OpenMM ML 1.9dev_3096b77 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=1ba6c5f2"></script>
+    <script src="_static/documentation_options.js?v=652f906f"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'userguide';</script>
@@ -703,7 +703,7 @@ package for NequIP.  The following model names are supported.</p>
 <td><p>The numerical precision of the model. Supported options are <code class="docutils literal notranslate"><span class="pre">'single'</span></code> and <code class="docutils literal notranslate"><span class="pre">'double'</span></code>.  If <code class="docutils literal notranslate"><span class="pre">None</span></code>, the default precision of the model is used.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">atomTypes</span></code></p></td>
-<td><p>A list of integers corresponding to the NequiIP atom type for each ML atom in the system.  This is only required if the model was trained with custom atom types. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, the atomic number is used to determine the atom type. This list should have the same length as the number of ML atoms in the system.</p></td>
+<td><p>A list of integers corresponding to the NequIP atom type for each ML atom in the system.  This is only required if the model was trained with custom atom types. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, the atomic number is used to determine the atom type. This list should have the same length as the number of ML atoms in the system.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">device</span></code></p></td>
 <td><p>The PyTorch device to perform calculations on, either a <code class="docutils literal notranslate"><span class="pre">torch.device</span></code> object or a string (such as <code class="docutils literal notranslate"><span class="pre">'cuda'</span></code> or <code class="docutils literal notranslate"><span class="pre">'cpu'</span></code>.)  If omitted, a device is chosen automatically.</p></td>
@@ -886,7 +886,7 @@ speed at the cost of a small decrease in accuracy.</p>
 <td><p>Argument passed to the TorchMD-Net model, please see <a class="reference external" href="https://torchmd-net.readthedocs.io/en/latest/">here</a>. Default is the minimum of 64 or the number of atoms in the molecule.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">batch</span></code></p></td>
-<td><p>Argument passed to the forward call of the TorchMD-Net model, please see <a class="reference external" href="https://torchmd-net.readthedocs.io/en/latest/">here</a>. With this argument you can denote different atoms to be in different batches. The format should be a 1d list containing the batch index of each atom. e.g. for two molecules each with three atoms to be treated as seperate batches you would pass <code class="docutils literal notranslate"><span class="pre">batch</span> <span class="pre">=</span> <span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">1,</span> <span class="pre">1]</span></code>.</p></td>
+<td><p>Argument passed to the forward call of the TorchMD-Net model, please see <a class="reference external" href="https://torchmd-net.readthedocs.io/en/latest/">here</a>. With this argument you can denote different atoms to be in different batches. The format should be a 1d list containing the batch index of each atom. e.g. for two molecules each with three atoms to be treated as separate batches you would pass <code class="docutils literal notranslate"><span class="pre">batch</span> <span class="pre">=</span> <span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">1,</span> <span class="pre">1]</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1086,7 +1086,7 @@ OpenMM-ML calls these models “long-range”.  Other MLIPs may compute only the
 periodic image.  In this case, the interaction between the ML subset and all of its other periodic images is computed
 using the MM force field when using mechanical embedding.</p>
 <p>For the pretrained models supported by OpenMM-ML, this behavior is selected automatically.  However, for custom models
-(<em>e.g.</em>, the ASE, DeePMD, and NequIP interfaces, and non-pretrained FeNNix, MACE, and TorchMDNet models) it is necessary
+(<em>e.g.</em>, the ASE, DeePMD, and NequIP interfaces, and non-pretrained FeNNix, MACE, and TorchMD-Net models) it is necessary
 to specify which behavior your model uses when doing mechanical embedding in a periodic system.  To do so, pass
 <code class="docutils literal notranslate"><span class="pre">mlLongRange=False</span></code> to <code class="docutils literal notranslate"><span class="pre">createMixedSystem()</span></code> if your model is not long-range, and <code class="docutils literal notranslate"><span class="pre">mlLongRange=True</span></code> if it is.  An error
 will be raised to inform you if this information is needed and not provided; OpenMM-ML will not assume either choice
